@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Learnings Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-hover: #22222e;
+            --accent-green: #95bf47;
+            --accent-green-dim: rgba(149, 191, 71, 0.15);
+            --accent-purple: #8b5cf6;
+            --accent-purple-dim: rgba(139, 92, 246, 0.15);
+            --accent-orange: #f59e0b;
+            --accent-orange-dim: rgba(245, 158, 11, 0.15);
+            --accent-blue: #3b82f6;
+            --accent-blue-dim: rgba(59, 130, 246, 0.15);
+            --accent-red: #ef4444;
+            --accent-red-dim: rgba(239, 68, 68, 0.15);
+            --accent-cyan: #06b6d4;
+            --accent-cyan-dim: rgba(6, 182, 212, 0.15);
+            --accent-pink: #ec4899;
+            --accent-pink-dim: rgba(236, 72, 153, 0.15);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-hover: #3f3f46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, var(--accent-green-dim) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, var(--accent-purple-dim) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, var(--accent-blue-dim) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.25rem 1rem 3rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            background: var(--bg-hover);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem;
+            display: none;
+        }
+
+        .search-clear.visible {
+            display: block;
+        }
+
+        .search-clear:hover {
+            color: var(--text-primary);
+        }
+
+        /* Quick Reference Banner */
+        .quick-ref-banner {
+            background: linear-gradient(135deg, var(--accent-green-dim), var(--accent-purple-dim));
+            border: 1px solid var(--accent-green);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quick-ref-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(149, 191, 71, 0.2);
+        }
+
+        .quick-ref-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quick-ref-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .quick-ref-arrow {
+            color: var(--accent-green);
+            transition: transform 0.2s ease;
+        }
+
+        .quick-ref-banner.expanded .quick-ref-arrow {
+            transform: rotate(180deg);
+        }
+
+        .quick-ref-table {
+            margin-top: 1rem;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .quick-ref-banner.expanded .quick-ref-table {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quick-ref-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .quick-ref-table th,
+        .quick-ref-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .quick-ref-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .quick-ref-table td:nth-child(2) {
+            text-align: center;
+        }
+
+        .badge-yes {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-no {
+            background: var(--accent-red-dim);
+            color: var(--accent-red);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-partial {
+            background: var(--accent-orange-dim);
+            color: var(--accent-orange);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .category-btn:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-hover);
+            transform: translateY(-2px);
+        }
+
+        .category-btn.active {
+            border-color: var(--accent-green);
+            background: var(--accent-green-dim);
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .category-btn.active .category-name {
+            color: var(--text-primary);
+        }
+
+        .category-count {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Solutions Grid */
+        .solutions-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .solutions-title {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .solutions-count {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .solutions-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        /* Solution Card */
+        .solution-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .solution-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-hover);
+            transform: translateX(4px);
+        }
+
+        .solution-card.expanded {
+            border-color: var(--accent-green);
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .solution-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .solution-info {
+            flex: 1;
+        }
+
+        .solution-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .solution-summary {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .solution-arrow {
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .solution-card.expanded .solution-arrow {
+            transform: rotate(180deg);
+            color: var(--accent-green);
+        }
+
+        .solution-details {
+            display: none;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border);
+            animation: slideDown 0.3s ease;
+        }
+
+        .solution-card.expanded .solution-details {
+            display: block;
+        }
+
+        .solution-section {
+            margin-bottom: 1rem;
+        }
+
+        .solution-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .solution-section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-section-content {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .solution-section-content p {
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-section-content ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .solution-section-content li {
+            padding: 0.25rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .solution-section-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .code-copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--bg-hover);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        .code-copy-btn:hover {
+            background: var(--accent-green-dim);
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        /* Info Table */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: 0.6rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        /* Copy Full Solution */
+        .solution-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-green), #7aa832);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(149, 191, 71, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .internal-badge {
+            display: inline-block;
+            background: var(--accent-orange-dim);
+            color: var(--accent-orange);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Highlight */
+        mark {
+            background: var(--accent-green-dim);
+            color: var(--accent-green);
+            padding: 0.1rem 0.25rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <header>
+            <div class="internal-badge">⚠️ INTERNAL ONLY</div>
+            <div class="logo">
+                <div class="logo-icon">🏢</div>
+                <h1>Field Learnings Hub</h1>
+            </div>
+            <p class="subtitle">Find field-tested solutions for B2B implementation challenges</p>
+        </header>
+
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="search-input" placeholder="Search solutions... (e.g., credit card, punchout, payment terms)">
+                <button class="search-clear" id="search-clear" onclick="clearSearch()">×</button>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="quick-ref-banner" id="quick-ref" onclick="toggleQuickRef()">
+            <div class="quick-ref-header">
+                <div class="quick-ref-title">
+                    <span>📋</span>
+                    Quick Reference: Common B2B Solutions
+                </div>
+                <span class="quick-ref-arrow">▼</span>
+            </div>
+            <div class="quick-ref-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Use Case</th>
+                            <th>Native Support</th>
+                            <th>Solution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Credit card auto-capture on fulfillment</td>
+                            <td><span class="badge-partial">⚠️ Partial</span></td>
+                            <td><code>orderCreateMandatePayment</code> API</td>
+                        </tr>
+                        <tr>
+                            <td>Customer-specific pricing</td>
+                            <td><span class="badge-yes">✅ Yes</span></td>
+                            <td>B2B Catalogs + Price Lists</td>
+                        </tr>
+                        <tr>
+                            <td>Punchout (SAP Ariba/Coupa)</td>
+                            <td><span class="badge-no">❌ No</span></td>
+                            <td>TradeCentric, Punchout Cloud, JCC Connect</td>
+                        </tr>
+                        <tr>
+                            <td>SAP/ERP Integration</td>
+                            <td><span class="badge-no">❌ No native</span></td>
+                            <td>Middleware (SMACON, Celigo, Boomi)</td>
+                        </tr>
+                        <tr>
+                            <td>Custom payment terms</td>
+                            <td><span class="badge-no">❌ No</span></td>
+                            <td>Company metafields + custom app</td>
+                        </tr>
+                        <tr>
+                            <td>SSO for customers</td>
+                            <td><span class="badge-yes">✅ Yes</span></td>
+                            <td>OpenID Connect</td>
+                        </tr>
+                        <tr>
+                            <td>Delivery date per company location</td>
+                            <td><span class="badge-no">❌ No</span></td>
+                            <td>Custom checkout extension + metafields</td>
+                        </tr>
+                        <tr>
+                            <td>Apple Pay/PayPal for B2B</td>
+                            <td><span class="badge-partial">⚠️ Limited</span></td>
+                            <td>Only with "No Terms" locations</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-grid" id="categories">
+            <button class="category-btn active" data-category="all" onclick="filterCategory('all')">
+                <div class="category-icon">✨</div>
+                <div class="category-name">All Solutions</div>
+                <div class="category-count" id="count-all">-</div>
+            </button>
+            <button class="category-btn" data-category="payment" onclick="filterCategory('payment')">
+                <div class="category-icon">💳</div>
+                <div class="category-name">Payment & Billing</div>
+                <div class="category-count" id="count-payment">-</div>
+            </button>
+            <button class="category-btn" data-category="catalog" onclick="filterCategory('catalog')">
+                <div class="category-icon">📦</div>
+                <div class="category-name">Catalog & Pricing</div>
+                <div class="category-count" id="count-catalog">-</div>
+            </button>
+            <button class="category-btn" data-category="orders" onclick="filterCategory('orders')">
+                <div class="category-icon">🛒</div>
+                <div class="category-name">Orders & Checkout</div>
+                <div class="category-count" id="count-orders">-</div>
+            </button>
+            <button class="category-btn" data-category="integration" onclick="filterCategory('integration')">
+                <div class="category-icon">🔌</div>
+                <div class="category-name">ERP & Integration</div>
+                <div class="category-count" id="count-integration">-</div>
+            </button>
+            <button class="category-btn" data-category="identity" onclick="filterCategory('identity')">
+                <div class="category-icon">🔐</div>
+                <div class="category-name">Identity & Access</div>
+                <div class="category-count" id="count-identity">-</div>
+            </button>
+            <button class="category-btn" data-category="inventory" onclick="filterCategory('inventory')">
+                <div class="category-icon">📊</div>
+                <div class="category-name">Inventory & Fulfillment</div>
+                <div class="category-count" id="count-inventory">-</div>
+            </button>
+        </div>
+
+        <!-- Solutions -->
+        <div class="solutions-header">
+            <div class="solutions-title">
+                <span id="current-category-icon">✨</span>
+                <span id="current-category-name">All Solutions</span>
+            </div>
+            <div class="solutions-count"><span id="visible-count">0</span> solutions</div>
+        </div>
+
+        <div class="solutions-grid" id="solutions-grid"></div>
+
+        <footer>
+            <p class="footer-text">Last updated: Nov 2025 • Source: B2B Field Learnings</p>
+        </footer>
+    </div>
+
+    <script>
+        // Solutions Data
+        const solutions = [
+            {
+                id: 'credit-card-capture',
+                category: 'payment',
+                icon: '💳',
+                color: 'var(--accent-purple)',
+                colorDim: 'var(--accent-purple-dim)',
+                title: 'B2B Credit Card Auto-Capture on Fulfillment',
+                summary: 'Auto-capture is NOT automatic for B2B even with "due on fulfillment" terms',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'Credit card payments for B2B orders with terms "due on fulfillment" do not auto-capture when the order is fulfilled.',
+                    solution: [
+                        'Order created with terms "due on fulfillment" (storefront, Admin, or API)',
+                        'Authorize funds using <code>orderCreateMandatePayment</code>',
+                        'Order completely fulfilled → funds auto-capture'
+                    ],
+                    notes: [
+                        'Card MUST be saved to customer profile for any terms',
+                        'Without terms ("No Terms"), card can be entered at checkout with up to 30-day auth',
+                        'Customers can delete cards freely - merchant can still charge the original saved card'
+                    ]
+                },
+                table: {
+                    headers: ['Location Terms', 'Card Requirement', 'Authorization'],
+                    rows: [
+                        ['Any Terms', 'Card MUST be saved to profile', 'No auth provided'],
+                        ['No Terms', 'Card can be entered at checkout', 'Yes, up to 30 days'],
+                        ['Due on Fulfillment', 'Card MUST be saved', 'No (shows "unauthorized")'],
+                        ['Due in X Days', 'Card MUST be saved', 'No (shows "payment pending")']
+                    ]
+                },
+                code: {
+                    title: 'orderCreateMandatePayment Mutation',
+                    language: 'graphql',
+                    content: `mutation AuthOrCaptureFunds {
+  orderCreateMandatePayment (
+    id: "gid://shopify/Order/ORDER_ID",
+    idempotencyKey: "unique-key-123",
+    mandateId: "gid://shopify/PaymentMandate/MANDATE_ID",
+    amount: {
+      amount: 60.00,
+      currencyCode: USD
+    },
+    autoCapture: true  # false = auth only; true = auth and capture
+  ) {
+    paymentReferenceId
+    userErrors { field message }
+  }
+}`
+                },
+                keywords: ['credit card', 'capture', 'fulfillment', 'payment', 'auto-capture', 'mandate', 'authorization', 'terms']
+            },
+            {
+                id: 'vpf-determination',
+                category: 'payment',
+                icon: '📊',
+                color: 'var(--accent-orange)',
+                colorDim: 'var(--accent-orange-dim)',
+                title: 'Variable Platform Fee (VPF) Determination',
+                summary: 'How payment is taken determines VPF eligibility',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need to understand when VPF is charged on B2B orders.',
+                    solution: [
+                        'VPF is charged when payment goes through Shopify (CC, ACH, Admin, POS)',
+                        'Offline payments (check, wire) are charged VPF if order was Shopify-facilitated',
+                        'Imported orders with offline payment do NOT incur VPF'
+                    ],
+                    notes: [
+                        'Reference: Platform Fee inclusion - Final',
+                        'Reference: Understanding B2B billing at Shopify',
+                        'Reference: Variable Platform Fee (VPF) - How Monetization Works'
+                    ]
+                },
+                table: {
+                    headers: ['Payment Method', 'Order Source', 'VPF Charged?', 'Rate'],
+                    rows: [
+                        ['Shopify (CC, ACH, Admin, POS)', 'Any', '✅ Yes', 'Channel-appropriate'],
+                        ['Offline (check, wire)', 'Shopify facilitated', '✅ Yes', 'Order channel rate'],
+                        ['Offline', 'Imported order', '❌ No', 'N/A']
+                    ]
+                },
+                keywords: ['vpf', 'platform fee', 'billing', 'monetization', 'offline', 'payment']
+            },
+            {
+                id: 'apple-pay-paypal',
+                category: 'payment',
+                icon: '🍎',
+                color: 'var(--accent-blue)',
+                colorDim: 'var(--accent-blue-dim)',
+                title: 'Enabling Apple Pay & PayPal for B2B',
+                summary: 'These payment methods only work with "No Terms" company locations',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'Apple Pay and PayPal don\'t show in B2B checkout by default.',
+                    solution: [
+                        'Enable Apple Pay in Shopify Payments (one-time setup for DTC + B2B)',
+                        'Set Company Location to "No Terms" (payment terms hide these options)',
+                        'For Apple Pay: Requires Safari on Apple Pay-compatible device',
+                        'For PayPal: May show as "PayPal Express" instead of "PayPal Wallet" for B2B'
+                    ],
+                    notes: [
+                        'Payment terms settings override payment method visibility',
+                        'Test mode must be OFF for PayPal to appear'
+                    ]
+                },
+                keywords: ['apple pay', 'paypal', 'express', 'wallet', 'no terms', 'payment methods']
+            },
+            {
+                id: 'custom-payment-terms',
+                category: 'payment',
+                icon: '📅',
+                color: 'var(--accent-cyan)',
+                colorDim: 'var(--accent-cyan-dim)',
+                title: 'Custom Payment Terms (e.g., "14 Following Month")',
+                summary: 'UK/Europe merchants often need "14th of following month" terms',
+                nativeSupport: 'no',
+                details: {
+                    problem: 'Native payment terms don\'t support "day of following month" patterns common in UK/Europe.',
+                    solution: [
+                        'Store custom term configuration in Company metafields (JSON)',
+                        'Build custom app that reads metafields at checkout',
+                        'App uses <code>paymentTermsSet</code> mutation to apply calculated terms'
+                    ],
+                    notes: [
+                        'Requires custom development',
+                        'Metafield structure can support multiple term types'
+                    ]
+                },
+                code: {
+                    title: 'Company Metafield Structure',
+                    language: 'json',
+                    content: `{
+  "term_name": "14 Following Month",
+  "due_in_days": 14,
+  "billing_month": "next",
+  "type": "fixed",
+  "deposit": 0
+}`
+                },
+                keywords: ['payment terms', 'following month', 'net terms', 'uk', 'europe', 'metafields', 'custom']
+            },
+            {
+                id: 'store-credit',
+                category: 'payment',
+                icon: '💰',
+                color: 'var(--accent-green)',
+                colorDim: 'var(--accent-green-dim)',
+                title: 'B2B Store Credit',
+                summary: 'Store credit lives at Company Location level (available Aug/Sep 2025+)',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need to offer store credit to B2B customers.',
+                    solution: [
+                        'Store credit is managed at the Company Location level',
+                        'Any customer at that location can use the credit',
+                        'Managed in Admin on Company Location screen or via API'
+                    ],
+                    notes: [
+                        'Does NOT show in checkout when location has payment terms',
+                        'Shows when paying for past orders',
+                        'API available in 2025-10+ versions'
+                    ]
+                },
+                code: {
+                    title: 'Store Credit API (2025-10+)',
+                    language: 'graphql',
+                    content: `mutation storeCreditAccountCredit {
+  storeCreditAccountCredit(
+    id: "gid://shopify/CompanyLocation/ID",
+    creditInput: {
+      creditAmount: { amount: "50.00", currencyCode: USD }
+    }
+  ) {
+    storeCreditAccountTransaction {
+      amount { amount currencyCode }
+      account { id balance { amount currencyCode } }
+    }
+  }
+}`
+                },
+                keywords: ['store credit', 'credit', 'company location', 'balance']
+            },
+            {
+                id: 'creating-catalogs',
+                category: 'catalog',
+                icon: '📦',
+                color: 'var(--accent-purple)',
+                colorDim: 'var(--accent-purple-dim)',
+                title: 'Creating Catalogs via API',
+                summary: 'Four-step process to create B2B catalogs programmatically',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need to create B2B catalogs with specific pricing for different customers.',
+                    solution: [
+                        'Step 1: Create Price List using <code>priceListCreate</code>',
+                        'Step 2: Create Catalog using <code>catalogCreate</code> - associate Company Location here',
+                        'Step 3: Create Publication using <code>publicationCreate</code>',
+                        'Step 4: Update Publication using <code>publicationUpdate</code> - add/remove products'
+                    ],
+                    notes: [
+                        'Company Location must be associated during catalog creation',
+                        'Price lists control customer-specific pricing'
+                    ]
+                },
+                keywords: ['catalog', 'price list', 'publication', 'api', 'create catalog']
+            },
+            {
+                id: 'discounted-prices-display',
+                category: 'catalog',
+                icon: '🏷️',
+                color: 'var(--accent-orange)',
+                colorDim: 'var(--accent-orange-dim)',
+                title: 'Displaying Discounted Prices on PDP/Collection Pages',
+                summary: 'Multiple approaches to show B2B discounts on storefront',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'B2B customers need to see their discounted prices before checkout.',
+                    solution: [
+                        '<strong>Compare At prices</strong> in Catalog (simplest approach)',
+                        '<strong>Metafields</strong> with discount % → calculate on frontend',
+                        '<strong>App proxy</strong> to query discount → update via JS after page load',
+                        '<strong>Discountly app</strong> - auto-shows discounts on frontend'
+                    ],
+                    notes: [
+                        'Compare At is the simplest native solution',
+                        'Metafields require theme customization',
+                        'App proxy adds latency but is most flexible'
+                    ]
+                },
+                keywords: ['discounted price', 'compare at', 'metafields', 'pdp', 'collection', 'discountly']
+            },
+            {
+                id: 'b2b-themes',
+                category: 'catalog',
+                icon: '🎨',
+                color: 'var(--accent-pink)',
+                colorDim: 'var(--accent-pink-dim)',
+                title: 'Themes Built for B2B',
+                summary: 'Recommended themes optimized for B2B storefronts',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need themes that work well with B2B features.',
+                    solution: [
+                        '<strong>Shopify Official:</strong> Trade',
+                        '<strong>3rd Party:</strong> Hyper, Xtra, Yuva, Taiga',
+                        '<strong>Honorable Mention:</strong> Concept (not B2B-specific but works well)'
+                    ]
+                },
+                keywords: ['themes', 'trade', 'hyper', 'xtra', 'yuva', 'taiga', 'concept', 'storefront']
+            },
+            {
+                id: 'product-restrictions',
+                category: 'catalog',
+                icon: '🔒',
+                color: 'var(--accent-red)',
+                colorDim: 'var(--accent-red-dim)',
+                title: 'Restricting Products to B2B Only',
+                summary: 'Use Markets + native B2B functionality to limit product visibility',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants want certain products visible only to B2B customers.',
+                    solution: [
+                        'Use Markets + native B2B functionality (catalogs, companies)',
+                        'Configure catalog to include only B2B-specific products',
+                        'Use company assignments to control access'
+                    ],
+                    notes: [
+                        'Quick videos available: "Limit products to B2B customers only"',
+                        'Quick videos available: "Restrict ALL products to B2B only"'
+                    ]
+                },
+                keywords: ['restrict', 'b2b only', 'markets', 'visibility', 'catalog']
+            },
+            {
+                id: 'create-order-api',
+                category: 'orders',
+                icon: '🛒',
+                color: 'var(--accent-blue)',
+                colorDim: 'var(--accent-blue-dim)',
+                title: 'Creating B2B Order by API',
+                summary: 'Two-step process required for purchasing entity fields',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Creating B2B orders via API requires specific handling of purchasing entity.',
+                    solution: [
+                        '<strong>Step 1:</strong> Create Draft Order with purchasingEntity',
+                        '<strong>Step 2:</strong> Complete Draft Order to convert to live order',
+                        'purchasingEntity contains: companyId, companyContactId, companyLocationId'
+                    ],
+                    notes: [
+                        'Direct order creation without draft doesn\'t support purchasingEntity',
+                        'Payment terms can be set during draft creation'
+                    ]
+                },
+                code: {
+                    title: 'Draft Order Creation',
+                    language: 'graphql',
+                    content: `mutation CreateDraftOrder ($input: DraftOrderInput!) {
+  draftOrderCreate (input: $input) {
+    draftOrder { id name status }
+    userErrors { field message }
+  }
+}
+
+// Variables:
+{
+  "input": {
+    "email": "customer@example.com",
+    "lineItems": [{ "variantId": "gid://shopify/ProductVariant/ID", "quantity": 2 }],
+    "purchasingEntity": {
+      "purchasingCompany": {
+        "companyId": "gid://shopify/Company/ID",
+        "companyContactId": "gid://shopify/CompanyContact/ID",
+        "companyLocationId": "gid://shopify/CompanyLocation/ID"
+      }
+    },
+    "paymentTerms": { "paymentTermsTemplateId": "gid://shopify/PaymentTermsTemplate/ID" }
+  }
+}`
+                },
+                keywords: ['create order', 'api', 'draft order', 'purchasing entity', 'company']
+            },
+            {
+                id: 'draft-orders-catalogs',
+                category: 'orders',
+                icon: '📝',
+                color: 'var(--accent-green)',
+                colorDim: 'var(--accent-green-dim)',
+                title: 'Draft Orders & Catalog Access',
+                summary: 'Sales reps creating draft orders have access to ALL products, not just customer catalog',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Sales reps see all products when creating manual draft orders, not just the customer\'s assigned catalog.',
+                    solution: [
+                        '<strong>Framing:</strong> This is intentional - sales reps should have more choice when creating manual orders',
+                        'Customer self-service is limited to their assigned catalog',
+                        'Use <strong>Draftable - Draft Order Helper</strong> app for enhanced draft order functionality'
+                    ],
+                    notes: [
+                        'Draftable features: Create checkout from draft with discount codes',
+                        'Add line item properties and order notes',
+                        'Deduct inventory with 1 click',
+                        'Create draft from abandoned checkout'
+                    ]
+                },
+                keywords: ['draft order', 'catalog', 'sales rep', 'draftable', 'all products']
+            },
+            {
+                id: 'sales-rep-workflow',
+                category: 'orders',
+                icon: '👔',
+                color: 'var(--accent-purple)',
+                colorDim: 'var(--accent-purple-dim)',
+                title: 'Sales Rep Front End Order Submission',
+                summary: 'Allow sales reps to use the storefront for order creation with complex product search',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'Sales reps need an end-user-like search experience for complex product lists.',
+                    solution: [
+                        'Create a Company specifically for sales reps',
+                        'Create location(s) with orders going to draft',
+                        'Add sales reps as customers to these locations'
+                    ],
+                    notes: [
+                        '<strong>Workflow:</strong>',
+                        '1. Sales rep logs into frontend as B2B customer',
+                        '2. Creates order → submitted as draft',
+                        '3. Updates draft in admin: unlock pricing + change customer'
+                    ]
+                },
+                keywords: ['sales rep', 'frontend', 'order submission', 'draft', 'workflow']
+            },
+            {
+                id: 'inventory-checks',
+                category: 'orders',
+                icon: '📦',
+                color: 'var(--accent-cyan)',
+                colorDim: 'var(--accent-cyan-dim)',
+                title: 'Inventory Checks (OOS Prevention)',
+                summary: 'When Shopify checks inventory during the purchase flow',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need to understand when inventory is validated (when "continue selling when OOS" is disabled).',
+                    solution: [
+                        'PDP page load/refresh',
+                        'Add to Cart click',
+                        'Cart line item quantity update',
+                        'Checkout page load/refresh',
+                        'Submit Order click'
+                    ],
+                    notes: [
+                        'All checks happen when "continue selling when OOS" is disabled',
+                        'Important for B2B where large quantities are common'
+                    ]
+                },
+                keywords: ['inventory', 'oos', 'out of stock', 'checks', 'validation']
+            },
+            {
+                id: 'delivery-date-picker',
+                category: 'orders',
+                icon: '📅',
+                color: 'var(--accent-orange)',
+                colorDim: 'var(--accent-orange-dim)',
+                title: 'Delivery Date Picker for Company Locations',
+                summary: 'Custom checkout extension needed for location-specific delivery days',
+                nativeSupport: 'no',
+                details: {
+                    problem: 'Each company location has specific delivery days (e.g., Company A = Tuesdays only).',
+                    solution: [
+                        'Checkout Blocks cannot access Company/Company Location data directly',
+                        '<strong>Workaround (requires custom dev):</strong>',
+                        '1. Pass company metafield data as checkout metafield via cart page',
+                        '2. Use <code>checkout.metafields</code> in Checkout Blocks',
+                        '3. Use <code>customer.b2b</code> for B2B detection'
+                    ],
+                    notes: [
+                        'No Flow triggers for cart/checkout creation to automate this',
+                        'Requires custom theme and checkout extension development'
+                    ]
+                },
+                keywords: ['delivery date', 'date picker', 'checkout', 'company location', 'metafields']
+            },
+            {
+                id: 'punchout-integration',
+                category: 'integration',
+                icon: '🔗',
+                color: 'var(--accent-purple)',
+                colorDim: 'var(--accent-purple-dim)',
+                title: 'Punchout Integration (SAP Ariba/Coupa)',
+                summary: 'No native support - requires partner apps for eProcurement integration',
+                nativeSupport: 'no',
+                details: {
+                    problem: 'Enterprise buyers need to purchase through their eProcurement systems (SAP Ariba, Coupa, etc.).',
+                    solution: [
+                        '<strong>TradeCentric:</strong> 220+ eProcurement systems, real-time pricing',
+                        '<strong>Punchout Cloud:</strong> SAP/Oracle/Coupa compatible',
+                        '<strong>JCC Punchout Connect:</strong> Full cXML cycle (session, cart, order, invoice)'
+                    ],
+                    notes: [
+                        'All solutions require partner app integration',
+                        'TradeCentric has the widest compatibility'
+                    ]
+                },
+                table: {
+                    headers: ['Solution', 'Key Features'],
+                    rows: [
+                        ['TradeCentric', '220+ eProcurement systems, real-time pricing'],
+                        ['Punchout Cloud', 'SAP/Oracle/Coupa compatible'],
+                        ['JCC Punchout Connect', 'Full cXML cycle (session, cart, order, invoice)']
+                    ]
+                },
+                keywords: ['punchout', 'sap ariba', 'coupa', 'eprocurement', 'cxml', 'tradecentric', 'oci']
+            },
+            {
+                id: 'erp-integration',
+                category: 'integration',
+                icon: '🔌',
+                color: 'var(--accent-blue)',
+                colorDim: 'var(--accent-blue-dim)',
+                title: 'ERP Integration Guidance',
+                summary: 'Middleware required for SAP, Oracle, and other ERP systems',
+                nativeSupport: 'no',
+                details: {
+                    problem: 'Merchants need to sync data between Shopify and their ERP systems.',
+                    solution: [
+                        'Middleware required: SMACON, Celigo, Boomi, or custom',
+                        'Inventory sync via <code>inventoryAdjustQuantities</code> / <code>inventorySetQuantities</code>',
+                        'Order sync via webhooks + Admin API',
+                        'Customer-specific pricing via B2B Catalogs'
+                    ],
+                    notes: [
+                        '<strong>Reference:</strong> ERP Integrations Bible for MM SEs (by Liz Nord)',
+                        'Pattern varies by ERP complexity and requirements'
+                    ]
+                },
+                keywords: ['erp', 'sap', 'oracle', 'middleware', 'celigo', 'boomi', 'smacon', 'integration']
+            },
+            {
+                id: 'sso-identity',
+                category: 'identity',
+                icon: '🔐',
+                color: 'var(--accent-green)',
+                colorDim: 'var(--accent-green-dim)',
+                title: 'SSO / Identity Providers',
+                summary: 'OpenID Connect for customers, SAML for internal users',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'Merchants need SSO integration for their B2B customers and internal users.',
+                    solution: [
+                        '<strong>Customers:</strong> OpenID Connect (must meet requirements)',
+                        '<strong>Internal Users:</strong> SAML (supports Entra/Azure AD)'
+                    ],
+                    notes: [
+                        'Customer SSO is separate from staff SSO',
+                        'OpenID Connect has specific implementation requirements'
+                    ]
+                },
+                table: {
+                    headers: ['User Type', 'Protocol', 'Notes'],
+                    rows: [
+                        ['Customers', 'OpenID Connect', 'Must meet requirements'],
+                        ['Internal Users', 'SAML', 'Supports Entra']
+                    ]
+                },
+                keywords: ['sso', 'single sign on', 'openid', 'saml', 'identity', 'entra', 'azure']
+            },
+            {
+                id: 'reauthorization',
+                category: 'inventory',
+                icon: '🔄',
+                color: 'var(--accent-orange)',
+                colorDim: 'var(--accent-orange-dim)',
+                title: 'Re-Authorization for Extended Fulfillment Windows',
+                summary: 'Payment mandate outlives any single authorization for long lead times',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'Standard auth window is 7-30 days, but fulfillment may take longer.',
+                    solution: [
+                        'Use <code>orderCreateMandatePayment</code> with <code>autoCapture: false</code>',
+                        'Creates new pre-auth that can be extended',
+                        'Payment mandate outlives any single authorization',
+                        'Card is "vaulted" against the order'
+                    ],
+                    notes: [
+                        'Works even without Shopify Payments',
+                        '<strong>Alternative:</strong> Pre-order apps to auto-vault cards on long lead time products'
+                    ]
+                },
+                keywords: ['reauthorization', 're-auth', 'authorization', 'mandate', 'long lead time', 'fulfillment']
+            },
+            {
+                id: 'reserving-inventory',
+                category: 'inventory',
+                icon: '📊',
+                color: 'var(--accent-cyan)',
+                colorDim: 'var(--accent-cyan-dim)',
+                title: 'Reserving Inventory for B2B vs DTC',
+                summary: 'Use separate inventory locations with Fulfillment Constraints Function',
+                nativeSupport: 'partial',
+                details: {
+                    problem: 'Merchants need to reserve inventory separately for B2B and DTC channels.',
+                    solution: [
+                        'Create dedicated B2B and DTC inventory locations',
+                        'Use Fulfillment Constraints Function to:',
+                        '• Force B2B orders → B2B location',
+                        '• Force DTC orders → DTC location',
+                        '• Block checkout if inventory = 0'
+                    ],
+                    notes: [
+                        '<strong>Frontend handling:</strong> Metafields mirror available inventory for Liquid',
+                        'Flow drops products from catalog when inventory < 0',
+                        '<strong>Alternative:</strong> Arigato Automation (more robust than Flow)'
+                    ]
+                },
+                keywords: ['reserve', 'inventory', 'b2b', 'dtc', 'fulfillment constraints', 'location', 'arigato']
+            },
+            {
+                id: 'fraud-detection',
+                category: 'orders',
+                icon: '🛡️',
+                color: 'var(--accent-red)',
+                colorDim: 'var(--accent-red-dim)',
+                title: 'Fraud Detection Flow',
+                summary: 'Use Flow to augment Shopify fraud score with custom rules',
+                nativeSupport: 'yes',
+                details: {
+                    problem: 'B2B merchants may need additional fraud detection beyond Shopify\'s automated score.',
+                    solution: [
+                        'Use Flow to create custom fraud rules',
+                        'Example: Flag orders where shipping ≠ billing address',
+                        'Combine with Shopify\'s automated fraud analysis'
+                    ],
+                    notes: [
+                        'Flow can trigger on order creation',
+                        'Custom rules supplement (not replace) Shopify fraud analysis'
+                    ]
+                },
+                keywords: ['fraud', 'detection', 'flow', 'security', 'shipping', 'billing']
+            }
+        ];
+
+        // Category config
+        const categories = {
+            all: { icon: '✨', name: 'All Solutions' },
+            payment: { icon: '💳', name: 'Payment & Billing' },
+            catalog: { icon: '📦', name: 'Catalog & Pricing' },
+            orders: { icon: '🛒', name: 'Orders & Checkout' },
+            integration: { icon: '🔌', name: 'ERP & Integration' },
+            identity: { icon: '🔐', name: 'Identity & Access' },
+            inventory: { icon: '📊', name: 'Inventory & Fulfillment' }
+        };
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let expandedCard = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCounts();
+            renderSolutions();
+            
+            // Search input handler
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase();
+                document.getElementById('search-clear').classList.toggle('visible', searchQuery.length > 0);
+                renderSolutions();
+            });
+        });
+
+        function updateCounts() {
+            document.getElementById('count-all').textContent = solutions.length;
+            Object.keys(categories).forEach(cat => {
+                if (cat !== 'all') {
+                    const count = solutions.filter(s => s.category === cat).length;
+                    document.getElementById(`count-${cat}`).textContent = count;
+                }
+            });
+        }
+
+        function toggleQuickRef() {
+            document.getElementById('quick-ref').classList.toggle('expanded');
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+            
+            // Update header
+            document.getElementById('current-category-icon').textContent = categories[category].icon;
+            document.getElementById('current-category-name').textContent = categories[category].name;
+            
+            renderSolutions();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            searchQuery = '';
+            document.getElementById('search-clear').classList.remove('visible');
+            renderSolutions();
+        }
+
+        function renderSolutions() {
+            const grid = document.getElementById('solutions-grid');
+            
+            // Filter solutions
+            let filtered = solutions.filter(s => {
+                const categoryMatch = currentCategory === 'all' || s.category === currentCategory;
+                const searchMatch = !searchQuery || 
+                    s.title.toLowerCase().includes(searchQuery) ||
+                    s.summary.toLowerCase().includes(searchQuery) ||
+                    s.keywords.some(k => k.toLowerCase().includes(searchQuery));
+                return categoryMatch && searchMatch;
+            });
+
+            // Update count
+            document.getElementById('visible-count').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <p>No solutions found for "${searchQuery}"</p>
+                        <p style="font-size: 0.85rem; margin-top: 0.5rem;">Try a different search term or category</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(s => {
+                const isExpanded = expandedCard === s.id;
+                return `
+                    <div class="solution-card ${isExpanded ? 'expanded' : ''}" data-id="${s.id}" onclick="toggleCard('${s.id}')">
+                        <div class="solution-header">
+                            <div class="solution-icon" style="background: ${s.colorDim};">${s.icon}</div>
+                            <div class="solution-info">
+                                <div class="solution-title">${highlightMatch(s.title)}</div>
+                                <div class="solution-summary">${highlightMatch(s.summary)}</div>
+                            </div>
+                            <div class="solution-arrow">▼</div>
+                        </div>
+                        <div class="solution-details">
+                            ${renderDetails(s)}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function highlightMatch(text) {
+            if (!searchQuery) return text;
+            const regex = new RegExp(`(${searchQuery})`, 'gi');
+            return text.replace(regex, '<mark>$1</mark>');
+        }
+
+        function renderDetails(solution) {
+            let html = '';
+            
+            // Problem
+            if (solution.details?.problem) {
+                html += `
+                    <div class="solution-section">
+                        <div class="solution-section-title">Challenge</div>
+                        <div class="solution-section-content">
+                            <p>${solution.details.problem}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Solution
+            if (solution.details?.solution) {
+                html += `
+                    <div class="solution-section">
+                        <div class="solution-section-title">Solution</div>
+                        <div class="solution-section-content">
+                            <ul>
+                                ${solution.details.solution.map(s => `<li>${s}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Table
+            if (solution.table) {
+                html += `
+                    <div class="solution-section">
+                        <div class="solution-section-title">Reference</div>
+                        <table class="info-table">
+                            <thead>
+                                <tr>${solution.table.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                                ${solution.table.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            
+            // Code
+            if (solution.code) {
+                html += `
+                    <div class="solution-section">
+                        <div class="solution-section-title">${solution.code.title}</div>
+                        <div class="code-block">
+                            <button class="code-copy-btn" onclick="copyCode(event, '${solution.id}')">Copy</button>
+                            <pre id="code-${solution.id}">${escapeHtml(solution.code.content)}</pre>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Notes
+            if (solution.details?.notes) {
+                html += `
+                    <div class="solution-section">
+                        <div class="solution-section-title">Notes</div>
+                        <div class="solution-section-content">
+                            <ul>
+                                ${solution.details.notes.map(n => `<li>${n}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Actions
+            html += `
+                <div class="solution-actions">
+                    <button class="btn btn-primary" onclick="copySolution(event, '${solution.id}')">
+                        📋 Copy Solution
+                    </button>
+                </div>
+            `;
+            
+            return html;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function toggleCard(id) {
+            expandedCard = expandedCard === id ? null : id;
+            renderSolutions();
+        }
+
+        function copyCode(event, id) {
+            event.stopPropagation();
+            const codeEl = document.getElementById(`code-${id}`);
+            navigator.clipboard.writeText(codeEl.textContent).then(() => {
+                const btn = event.target;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => btn.textContent = 'Copy', 2000);
+            });
+        }
+
+        function copySolution(event, id) {
+            event.stopPropagation();
+            const solution = solutions.find(s => s.id === id);
+            
+            let text = `# ${solution.title}\n\n`;
+            text += `**Summary:** ${solution.summary}\n\n`;
+            
+            if (solution.details?.problem) {
+                text += `## Challenge\n${solution.details.problem}\n\n`;
+            }
+            
+            if (solution.details?.solution) {
+                text += `## Solution\n`;
+                solution.details.solution.forEach(s => {
+                    text += `- ${s.replace(/<[^>]+>/g, '')}\n`;
+                });
+                text += '\n';
+            }
+            
+            if (solution.code) {
+                text += `## ${solution.code.title}\n\`\`\`${solution.code.language}\n${solution.code.content}\n\`\`\`\n\n`;
+            }
+            
+            if (solution.details?.notes) {
+                text += `## Notes\n`;
+                solution.details.notes.forEach(n => {
+                    text += `- ${n.replace(/<[^>]+>/g, '')}\n`;
+                });
+            }
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const original = btn.innerHTML;
+                btn.innerHTML = '✓ Copied!';
+                setTimeout(() => btn.innerHTML = original, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
